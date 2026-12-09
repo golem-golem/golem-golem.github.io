@@ -6,11 +6,16 @@
 (function () {
   'use strict';
 
+  // Адреса видео считаются от папки сайта (рядом с assets/), чтобы переход работал
+  // и на страницах во вложенной папке (например, lichno/).
+  var BASE = '';
+  try { var cs = document.currentScript; if (cs && cs.src) BASE = new URL('../', cs.src).href; } catch (e) {}
+
   // Видео в цвете гравюр; на экране стоит в рамке, как гравюры на страницах.
   var VIDEO = {
-    webm: 'video/transition3.webm',
-    mp4: 'video/transition3.mp4',
-    poster: 'video/transition3-poster.jpg'
+    webm: BASE + 'video/transition3.webm',
+    mp4: BASE + 'video/transition3.mp4',
+    poster: BASE + 'video/transition3-poster.jpg'
   };
   function videoSet() { return VIDEO; }
   var START_WAIT_MS = 1200;  // сколько ждём, пока видео начнёт играть
